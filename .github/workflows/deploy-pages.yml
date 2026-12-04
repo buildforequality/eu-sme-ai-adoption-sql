@@ -9,6 +9,7 @@ on:
       - "data/eu_ai_adoption.csv"
       - "docs/data-notes.md"
       - "docs/findings.md"
+      - "docs/images/**"
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
 
@@ -36,12 +37,13 @@ jobs:
 
       - name: Assemble static site
         run: |
-          mkdir -p _site/data _site/docs _site/playground
+          mkdir -p _site/data _site/docs/images _site/playground
           cp index.html _site/index.html
           cp playground/index.html _site/playground/index.html
           cp data/eu_ai_adoption.csv _site/data/eu_ai_adoption.csv
           cp docs/data-notes.md _site/docs/data-notes.md
           cp docs/findings.md _site/docs/findings.md
+          cp docs/images/ai-adoption-query-result.png _site/docs/images/ai-adoption-query-result.png
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
