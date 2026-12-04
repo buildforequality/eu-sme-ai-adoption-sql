@@ -1,13 +1,14 @@
 # Data notes
 
-## Source observation
+## Source observations
 
 - **Dataset:** Eurostat `isoc_eb_ai`, *Artificial intelligence by size class
   of enterprise*.
-- **Observation:** 2025; EU27 (`EU27_2020`); employee-size class `10-249`;
+- **Observations:** 2021, 2023, 2024, and 2025; EU27 (`EU27_2020`);
+  employee-size class `10-249`;
   indicator `E_AI_TANY` (uses at least one of the specified AI technologies);
   unit `PC_ENT` (percentage of enterprises); NACE scope `C10-S951_X_K`.
-- **Value:** 18.9%.
+- **Values:** 2021: 7.05%; 2023: 7.38%; 2024: 12.64%; 2025: 18.9%.
 - **Eurostat dataset:** <https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ai/default/table>
 - **Dissemination API:** <https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_eb_ai>
 - **API metadata:** <https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/meta/info/isoc_eb_ai>
@@ -15,10 +16,12 @@
 - **API dataset last updated:** 2026-06-15 (as reported by the API when checked
   on 2026-12-04).
 
-The CSV is a deliberately small, curated extract containing the one observation
-used by this analysis. Dimension codes and the numeric value are retained;
-column names are normalized for readability. The source API response for this
-filter returned 18.90 and no separate observation flag.
+The CSV is a deliberately small, curated extract containing the four available
+years for this exact combination of dimensions. The Eurostat API's `time`
+dimension lists 2021, 2023, 2024, and 2025; there is no 2022 observation in
+this extract. Dimension codes and numeric values are retained. The API returns
+the 2025 value as 18.90 and reports no separate observation flag for these
+values.
 
 ## Scope and interpretation
 
@@ -32,8 +35,9 @@ Eurostat describes `C10-S951_X_K` as all activities except agriculture,
 forestry and fishing, and mining and quarrying, without the financial sector.
 Accordingly, do not generalize this result to those excluded activities.
 
-This is a survey estimate for one year and one aggregate geography, not a
-census or causal estimate. This one-row extract cannot establish a trend,
+These are survey estimates for four time points, not a continuous annual
+series: do not infer a 2022 value or assume the change happened evenly between
+observations. They are not a census or causal estimate. This extract cannot
 compare countries, sectors, or size classes, or explain why firms adopt AI.
 Eurostat may revise data and metadata.
 
