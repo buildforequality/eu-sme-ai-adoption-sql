@@ -1,0 +1,53 @@
+name: Deploy browser SQL playground
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "playground/**"
+      - "data/eu_ai_adoption.csv"
+      - "docs/data-notes.md"
+      - "docs/findings.md"
+      - ".github/workflows/deploy-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Assemble static site
+        run: |
+          mkdir -p _site/data _site/docs _site/playground
+          cp index.html _site/index.html
+          cp playground/index.html _site/playground/index.html
+          cp data/eu_ai_adoption.csv _site/data/eu_ai_adoption.csv
+          cp docs/data-notes.md _site/docs/data-notes.md
+          cp docs/findings.md _site/docs/findings.md
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

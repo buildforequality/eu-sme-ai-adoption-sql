@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f8fa">
+    <title>EU SME AI adoption | SQL snapshot</title>
+    <style>
+      :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #17212b; background: #f6f8fa; }
+      * { box-sizing: border-box; }
+      body { margin: 0; }
+      main { width: min(860px, calc(100% - 32px)); margin: 72px auto; }
+      .eyebrow { color: #59636e; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+      h1 { margin: 12px 0; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.08; letter-spacing: -.04em; }
+      p { color: #485460; font-size: 1.08rem; line-height: 1.65; }
+      .card { margin-top: 32px; padding: 28px; border: 1px solid #d0d7de; border-radius: 14px; background: white; box-shadow: 0 8px 32px #1f23290d; }
+      .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 24px; }
+      a.button { display: inline-block; padding: 12px 18px; border-radius: 8px; background: #0969da; color: white; font-weight: 700; text-decoration: none; }
+      a.button:hover { background: #0550ae; }
+      a.text-link { color: #0969da; font-weight: 600; }
+      .note { margin-top: 28px; font-size: .92rem; }
+      @media (max-width: 560px) { main { margin: 40px auto; } .card { padding: 20px; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="eyebrow">Eurostat · SQL-first business snapshot</div>
+      <h1>How many EU SMEs use AI?</h1>
+      <p>Run a real SQL query against the included Eurostat observation—right in your browser, with no account, database setup, or uploaded data.</p>
+      <section class="card" aria-labelledby="playground-title">
+        <h2 id="playground-title">Try the interactive SQL playground</h2>
+        <p>DuckDB-WASM loads the project CSV locally in your browser. The starter query returns the 2025 adoption rate: 18.9% for enterprises in Eurostat’s 10–249 employee-size class.</p>
+        <div class="actions">
+          <a class="button" href="playground/">Open the SQL playground</a>
+          <a class="text-link" href="https://github.com/buildforequality/eu-sme-ai-adoption-sql">Explore the source on GitHub</a>
+        </div>
+      </section>
+      <p class="note">The 10–249 employee class is an SME proxy, not the complete legal SME population. <a href="docs/data-notes.md">Read the source and coverage notes</a>.</p>
+    </main>
+  </body>
+</html>
